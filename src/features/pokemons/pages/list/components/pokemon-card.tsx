@@ -93,10 +93,10 @@ export function PokemonCard({ pokemon }: { pokemon: TPokemon }) {
             animate
             fallback={
               <div className="flex h-full items-center justify-center">
-                <ImageIcon className="size-10 text-gray-300" />
+                <ImageIcon className="w-full max-w-10 h-auto text-gray-300" />
               </div>
             }
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
         </div>
         <CardHeader className="text-center">

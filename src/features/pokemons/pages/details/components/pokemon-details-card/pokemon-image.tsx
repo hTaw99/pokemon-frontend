@@ -1,3 +1,4 @@
+import { ImageIcon } from "lucide-react";
 import { Image } from "@design-system/image";
 import type { TPokemonDetails } from "@shared/types/pokemon";
 
@@ -11,12 +12,13 @@ export function PokemonImage({ sprites, name }: PokemonImageProps) {
     sprites.other["official-artwork"].front_default || sprites.front_default;
 
   return (
-    <div className="relative bg-gray-50 rounded-full  max-h-98 max-w-max-h-98 aspect-square flex items-center justify-center mb-6">
+    <div className="relative bg-gray-50 rounded-full w-full max-w-[24rem] aspect-square flex items-center justify-center mb-6 mx-auto">
       <Image
         src={imageUrl || ""}
+        fallback={<ImageIcon size={150} className="text-gray-300" />}
         alt={name}
         animate
-        className="size-full object-contain"
+        className="w-full h-full flex items-center justify-center object-contain"
       />
     </div>
   );

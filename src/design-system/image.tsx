@@ -5,6 +5,7 @@ import {
   useCallback,
   useState,
 } from "react";
+import { cn } from "./helpers/cn";
 
 type ImageProps = ImgHTMLAttributes<HTMLImageElement> & {
   animate?: boolean;
@@ -35,19 +36,23 @@ export const Image = memo(
     if (!props.src || isError)
       return <div className={props.className}>{fallback || null}</div>;
 
+    const { className, style, ...restProps } = props;
+
     return (
       <img
         loading="lazy"
-        {...(animate && {
-          style: {
-            opacity: isLoaded ? 1 : 0,
-            transition: "opacity 0.2s ease-in-out",
-          },
-        })}
         onLoad={onImageLoad}
         onError={onImageError}
-        {...props}
+        {...restProps}
         ref={imgRef}
+        className={cn("max-w-full h-auto", className)}
+        style={{
+          ...(animate && {
+            opacity: isLoaded ? 1 : 0,
+            transition: "opacity 0.2s ease-in-out",
+          }),
+          ...style,
+        }}
       />
     );
   }
